@@ -1,0 +1,72 @@
+#include<iostream>
+#include<vector>
+using namespace std;
+
+class Node{
+    public:
+    int data;
+    Node* left;
+    Node* right;
+    Node(int val)
+    {
+        data = val;
+        left = right = NULL;
+    }
+};
+
+int idx = -1;
+Node* tree(vector<int>vec)
+{
+    static int idx = -1;
+    idx++;
+    if(vec[idx]==-1) return NULL;
+
+    Node* root = new Node(vec[idx]);
+    root->left = tree(vec);
+    root->right = tree(vec);
+
+    return root;
+    
+}
+
+// pre order traversal
+
+void preorder(Node* root)
+{
+    if(root==NULL) return;
+    cout<<root->data<<" ";
+    preorder(root->left);
+    preorder(root->right);
+
+}
+
+void inorder(Node* root)
+{
+    if(root==NULL) return;
+    inorder(root->left);
+    cout<<root->data<<" ";
+    inorder(root->right);
+}
+
+void postorder(Node* root)
+{
+    if(root==NULL) return;
+    postorder(root->left);
+    postorder(root->right);
+    cout<<root->data<<" ";
+}
+int main()
+{
+    vector<int>vec = {13, 243, -1, -1, 245, -1, -1};
+    Node* root = tree(vec);
+
+    preorder(root);
+    cout<<endl;
+    inorder(root);
+    cout<<endl;
+    postorder(root);
+    cout<<endl;
+    return 0;
+}
+
+
